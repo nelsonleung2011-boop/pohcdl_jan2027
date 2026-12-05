@@ -1,0 +1,2257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mediastinum &amp; Thoracic Neoplasia in the ED — 30-Min Teaching Deck</title>
+  <style>
+    :root {
+      /* Light Theme Default */
+      --bg: #f1f5f9;
+      --bg-elevated: #ffffff;
+      --bg-card: #f8fafc;
+      --bg-card-hover: #f1f5f9;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #64748b;
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.10);
+      --danger: #e11d48;
+      --danger-soft: rgba(225, 29, 72, 0.09);
+      --warning: #d97706;
+      --warning-soft: rgba(217, 119, 6, 0.10);
+      --success: #059669;
+      --success-soft: rgba(5, 150, 105, 0.10);
+      --purple: #7c3aed;
+      --purple-soft: rgba(124, 58, 237, 0.10);
+      --xray-bg: #070b14;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", "Fira Code", Consolas, monospace;
+      --radius: 14px;
+      --shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+    }
+
+    body.dark-mode {
+      --bg: #090d16;
+      --bg-elevated: #111827;
+      --bg-card: #161f30;
+      --bg-card-hover: #1d283d;
+      --border: #26334d;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --danger: #f43f5e;
+      --danger-soft: rgba(244, 63, 94, 0.15);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.15);
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.15);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.15);
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 18px;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Layout */
+    .app {
+      display: grid;
+      grid-template-rows: 54px 1fr 56px;
+      height: 100vh;
+      width: 100vw;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+      z-index: 20;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .brand-badge {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid rgba(225, 29, 72, 0.35);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .section-pills {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .section-pills::-webkit-scrollbar { display: none; }
+
+    .sec-pill {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .sec-pill:hover {
+      background: var(--bg-card);
+      color: var(--text);
+    }
+    .sec-pill.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(2, 132, 199, 0.3);
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .timer-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      cursor: pointer;
+      user-select: none;
+    }
+    .timer-box.running {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .timer-box.overtime {
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .icon-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .icon-btn:hover {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    /* Slide Viewport */
+    .stage {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 22px;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1420px;
+      height: 100%;
+      max-height: 880px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 22px 32px;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+      animation: fadeSlide 0.22s ease-out;
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Slide Header */
+    .slide-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .slide-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .time-tag {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-transform: none;
+    }
+
+    .slide-title {
+      font-size: 2.05rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.16;
+    }
+
+    .slide-subtitle {
+      font-size: 1.08rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Slide Body Grids */
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+      min-height: 0;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .grid-1-12 {
+      display: grid;
+      grid-template-columns: 0.85fr 1.35fr;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .slide-num-badge {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+    .slide-num-badge:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 18px;
+    }
+
+    .card-title {
+      font-size: 1.18rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card.danger {
+      border-color: rgba(225, 29, 72, 0.4);
+      background: linear-gradient(180deg, var(--danger-soft), var(--bg-card) 48%);
+    }
+    .card.warning {
+      border-color: rgba(217, 119, 6, 0.4);
+      background: linear-gradient(180deg, var(--warning-soft), var(--bg-card) 48%);
+    }
+    .card.success {
+      border-color: rgba(5, 150, 105, 0.4);
+      background: linear-gradient(180deg, var(--success-soft), var(--bg-card) 48%);
+    }
+    .card.accent {
+      border-color: rgba(2, 132, 199, 0.4);
+      background: linear-gradient(180deg, var(--accent-soft), var(--bg-card) 48%);
+    }
+
+    ul.clean {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    ul.clean li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 1.04rem;
+      line-height: 1.44;
+      color: var(--text);
+    }
+
+    ul.clean li::before {
+      content: "•";
+      position: absolute;
+      left: 2px;
+      color: var(--accent);
+      font-weight: 900;
+    }
+
+    #pneumoDetailList li {
+      font-size: 0.9rem;
+      line-height: 1.34;
+    }
+
+    ul.clean.danger li::before { color: var(--danger); }
+    ul.clean.warning li::before { color: var(--warning); }
+    ul.clean.success li::before { color: var(--success); }
+
+    /* Callouts */
+    .callout {
+      padding: 12px 16px;
+      border-radius: 10px;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      font-size: 1.02rem;
+      line-height: 1.44;
+    }
+    .callout.danger {
+      border-left-color: var(--danger);
+      background: var(--danger-soft);
+    }
+    .callout.warning {
+      border-left-color: var(--warning);
+      background: var(--warning-soft);
+    }
+    .callout.success {
+      border-left-color: var(--success);
+      background: var(--success-soft);
+    }
+
+    /* Collapsible Reference & Key Literature Drawer */
+    details.ref-collapsible {
+      margin-top: 8px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    details.ref-collapsible summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--accent);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+    details.ref-collapsible summary::-webkit-details-marker { display: none; }
+    details.ref-collapsible summary::after {
+      content: "▸ Expand";
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    details.ref-collapsible[open] summary::after {
+      content: "▾ Collapse";
+    }
+    details.ref-collapsible[open] summary {
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed var(--border);
+    }
+    ol.vancouver-list {
+      padding-left: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      line-height: 1.42;
+    }
+
+    /* Viva Q&A Cards (Click-to-Reveal) */
+    details.viva-qa {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 10px 15px;
+    }
+    details.viva-qa.danger { border-left-color: var(--danger); }
+    details.viva-qa.warning { border-left-color: var(--warning); }
+    details.viva-qa summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 1.04rem;
+      color: var(--text);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      user-select: none;
+    }
+    details.viva-qa summary::-webkit-details-marker { display: none; }
+    details.viva-qa summary::after {
+      content: "▸ Reveal Answer";
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    details.viva-qa[open] summary::after {
+      content: "▾ Hide";
+      color: var(--text-muted);
+    }
+    details.viva-qa[open] summary {
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .viva-a {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      line-height: 1.44;
+    }
+    .viva-a ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .viva-a li strong {
+      color: var(--text);
+    }
+    .cc-tag {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid rgba(5, 150, 105, 0.3);
+    }
+    .link-tag {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--warning-soft);
+      color: var(--warning);
+      border: 1px solid rgba(217, 119, 6, 0.3);
+    }
+
+    /* Badges & Pills */
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .badge-accent { background: var(--accent-soft); color: var(--accent); }
+    .badge-danger { background: var(--danger-soft); color: var(--danger); }
+    .badge-warning { background: var(--warning-soft); color: var(--warning); }
+    .badge-success { background: var(--success-soft); color: var(--success); }
+    .badge-purple { background: var(--purple-soft); color: var(--purple); }
+
+    /* X-ray / CT Viewer Frame (kept dark like PACS for radiological contrast) */
+    .rad-viewer {
+      background: var(--xray-bg);
+      border: 1px solid #1e293b;
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: #e2e8f0;
+    }
+
+    .rad-viewer svg {
+      width: 100%;
+      max-height: 295px;
+      display: block;
+    }
+
+    .rad-viewer img.rad-img {
+      width: 100%;
+      max-height: 430px;
+      object-fit: contain;
+      border-radius: 8px;
+      background: #02040a;
+      display: block;
+      cursor: zoom-in;
+    }
+
+    /* Fullscreen Image Lightbox for Zoom / Presentation */
+    .img-lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 4, 10, 0.92);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 24px;
+      z-index: 100;
+      cursor: zoom-out;
+    }
+    .img-lightbox.open { display: flex; }
+    .img-lightbox img {
+      max-width: 94vw;
+      max-height: 82vh;
+      object-fit: contain;
+      border-radius: 10px;
+      border: 1px solid #334155;
+    }
+    .img-lightbox-cap {
+      color: #e2e8f0;
+      font-size: 1.05rem;
+      max-width: 900px;
+      text-align: center;
+    }
+
+    .rad-caption {
+      font-size: 0.94rem;
+      color: #cbd5e1;
+      text-align: center;
+      line-height: 1.38;
+    }
+
+    .rad-source {
+      font-size: 0.84rem;
+      color: #94a3b8;
+      text-align: center;
+      line-height: 1.32;
+    }
+
+    /* Interactive Tabs & Buttons */
+    .tab-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .rad-viewer .tab-btn {
+      background: #161f30;
+      border-color: #334155;
+      color: #cbd5e1;
+    }
+    .tab-btn:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .rad-viewer .tab-btn:hover {
+      color: #ffffff;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .reveal-btn {
+      background: var(--accent-soft);
+      border: 1px solid rgba(2, 132, 199, 0.45);
+      color: var(--accent);
+      padding: 8px 15px;
+      border-radius: 8px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      align-self: flex-start;
+    }
+    .reveal-btn:hover {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .reveal-box {
+      display: none;
+      margin-top: 8px;
+      padding: 10px 13px;
+      border-radius: 9px;
+      background: var(--success-soft);
+      border: 1px solid rgba(5, 150, 105, 0.35);
+      font-size: 1rem;
+      line-height: 1.42;
+      animation: fadeSlide 0.2s ease;
+    }
+    .reveal-box.open {
+      display: block;
+    }
+
+    /* Compact Table */
+    table.mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.98rem;
+    }
+    table.mini-table th, table.mini-table td {
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    table.mini-table th {
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-transform: uppercase;
+    }
+
+    /* Algorithm Flow */
+    .flow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .flow-node {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      text-align: center;
+    }
+    .flow-node.alert {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+    .flow-arrow {
+      color: var(--accent);
+      font-weight: 900;
+      font-size: 1.05rem;
+    }
+
+    /* Interactive Checklist */
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 13px;
+      border-radius: 9px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 1.04rem;
+      transition: all 0.15s ease;
+    }
+    .check-item:hover { border-color: var(--danger); }
+    .check-item input { accent-color: var(--danger); width: 18px; height: 18px; }
+    .check-item.checked {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      font-weight: 600;
+    }
+
+    /* Title Hero Slide */
+    .hero-wrap {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 26px;
+      align-items: center;
+      height: 100%;
+    }
+    .hero-title {
+      font-size: 2.65rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      margin: 10px 0;
+    }
+    .hero-sub {
+      font-size: 1.28rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .agenda-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .agenda-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 13px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+    .agenda-row:hover { border-color: var(--accent); }
+    .agenda-time {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Bottom Footer Navigation */
+    .bottombar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
+      background: var(--bg-elevated);
+      border-top: 1px solid var(--border);
+      gap: 16px;
+    }
+
+    .progress-wrap {
+      flex: 1;
+      max-width: 460px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 6px;
+      background: var(--bg-card);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--purple));
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .slide-counter {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      min-width: 58px;
+    }
+
+    .nav-btns {
+      display: flex;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 16px;
+      border-radius: 9px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .nav-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+    .nav-btn.primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    /* Overview Grid Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 28px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-panel {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 1040px;
+      width: 100%;
+      max-height: 85vh;
+      padding: 24px;
+      overflow-y: auto;
+      box-shadow: var(--shadow);
+    }
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .overview-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .overview-card:hover, .overview-card.current {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* Speaker Notes Drawer */
+    .notes-bar {
+      position: fixed;
+      bottom: 66px;
+      right: 24px;
+      width: 400px;
+      max-width: calc(100vw - 48px);
+      background: var(--bg-elevated);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      z-index: 40;
+      display: none;
+      font-size: 0.85rem;
+      line-height: 1.45;
+    }
+    .notes-bar.open { display: block; }
+
+    @media (max-width: 960px) {
+      .grid-2, .grid-3, .grid-1-12, .hero-wrap {
+        grid-template-columns: 1fr;
+      }
+      .slide { padding: 18px; }
+      .slide-title { font-size: 1.38rem; }
+      .hero-title { font-size: 1.85rem; }
+    }
+
+    @media print {
+      .topbar, .bottombar, .notes-bar { display: none !important; }
+      .app { display: block; height: auto; }
+      .stage { display: block; overflow: visible; padding: 0; }
+      .slide {
+        display: flex !important;
+        page-break-after: always;
+        max-height: none;
+        box-shadow: none;
+        margin-bottom: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">ED Teaching</span>
+      <span>Thoracic Imaging &amp; Neoplasia</span>
+    </div>
+
+    <nav class="section-pills" id="sectionPills">
+      <button class="sec-pill active" data-goto="0">Intro</button>
+      <button class="sec-pill" data-goto="2">1. Mediastinum</button>
+      <button class="sec-pill" data-goto="4">2. Pneumomediastinum</button>
+      <button class="sec-pill" data-goto="8">3. Haemoptysis</button>
+      <button class="sec-pill" data-goto="12">4. Lung Mass &amp; AI</button>
+      <button class="sec-pill" data-goto="16">5. Tracheal Deviation</button>
+      <button class="sec-pill" data-goto="18">Summary</button>
+    </nav>
+
+    <div class="topbar-controls">
+      <button class="icon-btn" id="notesBtn" title="Toggle Presenter Cues (N)">Notes</button>
+      <button class="icon-btn" id="gridBtn" title="Slide Overview (G)">Grid</button>
+      <button class="icon-btn" id="themeBtn" title="Toggle Light / Dark Room Mode">☾/☀</button>
+      <button class="icon-btn" id="fsBtn" title="Fullscreen (F)">⛶</button>
+    </div>
+  </header>
+
+  <!-- SLIDE STAGE -->
+  <main class="stage">
+
+    <!-- SLIDE 0: TITLE -->
+    <section class="slide active" data-section="0" data-notes="Welcome everyone. This is a practical ED session focused on high-stakes CXR and CT findings, backed by verified literature.">
+      <div class="hero-wrap">
+        <div>
+          <h1 class="hero-title">Mediastinum &amp; Thoracic Neoplasia in the ED</h1>
+          <p class="hero-sub">Don't Miss These Critical Findings on CXR and CT</p>
+          <p style="color: var(--text-muted); line-height: 1.55; margin-bottom: 20px; font-size: 1.06rem;">
+            A high-yield practical framework for ED clinicians: recognizing dangerous mediastinal pathology, risk-stratifying pneumomediastinum &amp; Boerhaave syndrome, resuscitating massive haemoptysis, navigating AI-tagged CXR lung masses, and spotting subtle tracheal deviation.
+          </p>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button class="nav-btn primary" onclick="goToSlide(1)">Start Session →</button>
+            <button class="nav-btn" onclick="toggleGrid()">Browse All Slides</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">📋 Session Overview</div>
+          <div class="agenda-list">
+            <div class="agenda-row" onclick="goToSlide(1)"><span>Introduction &amp; Learning Objectives</span><span class="agenda-time">Intro</span></div>
+            <div class="agenda-row" onclick="goToSlide(2)"><span>Part 1: Mediastinum in the ED</span><span class="agenda-time">Part 1</span></div>
+            <div class="agenda-row" onclick="goToSlide(4)"><span>Part 2: Pneumomediastinum &amp; Boerhaave</span><span class="agenda-time">Part 2</span></div>
+            <div class="agenda-row" onclick="goToSlide(8)"><span>Part 3: Haemoptysis (ED Fellow Viva)</span><span class="agenda-time">Part 3</span></div>
+            <div class="agenda-row" onclick="goToSlide(12)"><span>Part 4: Lung Mass &amp; AI-CXR in the ED</span><span class="agenda-time">Part 4</span></div>
+            <div class="agenda-row" onclick="goToSlide(16)"><span>Part 5: Missing Tracheal Deviation</span><span class="agenda-time">Part 5</span></div>
+            <div class="agenda-row" onclick="goToSlide(18)"><span>Final Summary &amp; Take-Home Checklist</span><span class="agenda-time">Wrap</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 1: LEARNING OBJECTIVES -->
+    <section class="slide" data-section="0" data-notes="Set expectations clearly: every participant should be able to execute these 5 clinical actions on shift.">
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">Introduction</div>
+          <h2 class="slide-title">Learning Objectives</h2>
+          <p class="slide-subtitle">By the end of this session, participants should be able to:</p>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card accent">
+            <div class="card-title">🎯 Core Clinical Competencies</div>
+            <ul class="clean">
+              <li><strong>Recognize</strong> mediastinal abnormalities on CXR and identify red-flag mass effects</li>
+              <li><strong>Diagnose</strong> pneumomediastinum and know <strong>when it is dangerous</strong> (Boerhaave!)</li>
+              <li><strong>Risk stratify</strong> haemoptysis using physiologic impact &amp; airway-first resuscitation</li>
+              <li><strong>Manage</strong> incidental or <strong>AI-detected lung masses</strong> safely from the ED</li>
+            </ul>
+          </div>
+          <div class="card danger">
+            <div class="card-title">⚠️ Avoid Common ED Misses</div>
+            <ul class="clean danger">
+              <li><strong>Tracheal deviation</strong> — pushed vs pulled clues</li>
+              <li><strong>Mediastinal widening</strong> — mass vs vascular vs hilum-overlay</li>
+              <li><strong>Hidden lung masses</strong> — apical, hilar, retrocardiac, small cavitating</li>
+            </ul>
+            <div class="callout danger" style="margin-top: 14px;">
+              <strong>ED Mindset:</strong> Our job isn't histological diagnosis—it's spotting life threats, stabilizing A-B-C, and arranging the right CT or specialist pathway.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: PART 1 - MEDIASTINAL ANATOMY -->
+    <section class="slide" data-section="1" data-notes="Lead real film to show: Hilum-overlay PA + lateral pair (Ahuja, Diagnostics 2023; Juanpere, Insights Imaging 2013). Anterior = 4 Ts. ED clinicians identify dangerous abnormalities and arrange CT/referral.">
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">Part 1: Mediastinum in ED</div>
+          <h2 class="slide-title">Mediastinal Anatomy: Simple Radiological Approach</h2>
+          <p class="slide-subtitle">Divide the lateral CXR into three practical compartments</p>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-1-12">
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <div class="card accent">
+              <div class="card-title"><span class="badge badge-accent">Anterior</span> Think "4 Ts"</div>
+              <ul class="clean">
+                <li><strong>T</strong>hymoma</li>
+                <li><strong>T</strong>eratoma (germ cell)</li>
+                <li><strong>T</strong>hyroid mass (retrosternal goitre)</li>
+                <li><strong>"T</strong>errible" lymphoma</li>
+              </ul>
+            </div>
+            <div class="card">
+              <div class="card-title"><span class="badge badge-warning">Middle</span> &amp; <span class="badge badge-purple">Posterior</span></div>
+              <ul class="clean">
+                <li><strong>Middle:</strong> Lymphadenopathy, Bronchogenic cyst</li>
+                <li><strong>Posterior:</strong> Neurogenic tumour</li>
+              </ul>
+            </div>
+            <div class="callout">
+              <strong>ED Focus:</strong> ED clinicians do <strong>not</strong> diagnose exact pathology. We identify dangerous abnormalities (e.g. <em>hilum-overlay sign</em> on PA + lateral) and arrange <strong>CT / specialist referral</strong>.
+            </div>
+          </div>
+
+          <div class="rad-viewer">
+            <div class="tab-row">
+              <button class="tab-btn active" onclick="showTabImg('p1anat', 'hilum', this)">1. Hilum-Overlay (PA+Lat)</button>
+              <button class="tab-btn" onclick="showTabImg('p1anat', 'itmig', this)">2. ITMIG Compartments (CT)</button>
+              <button class="tab-btn" onclick="showTabImg('p1anat', 'thymoma', this)">3. Thymoma (CXR+CT)</button>
+            </div>
+            <div id="p1anat-hilum" style="width:100%; text-align:center;">
+              <img class="rad-img" src="images/p1_ahuja_2023_fig2_hilum_overlay_pa_lat.jpg" alt="Hilum overlay sign on PA and lateral chest radiograph" />
+              <div class="rad-caption"><strong>Hilum-Overlay Sign:</strong> Well-marginated mass over right hilum with hilar vessels visible through it (A); lateral view localises it to the anterior/prevascular compartment (B).</div>
+              <div class="rad-source">Source: Ahuja J et al., <em>Diagnostics (Basel)</em> 2023;13:3171 (<span class="cc-tag">CC-BY 4.0</span>)</div>
+            </div>
+            <div id="p1anat-itmig" style="width:100%; text-align:center; display:none;">
+              <img class="rad-img" src="images/p1_ahuja_2023_fig1_itmig_compartments.jpg" alt="ITMIG mediastinal compartments on sagittal CT" />
+              <div class="rad-caption"><strong>ITMIG Compartments (Sagittal CT):</strong> Prevascular (anterior), visceral (middle), and paravertebral (posterior) mediastinal borders.</div>
+              <div class="rad-source">Source: Ahuja J et al., <em>Diagnostics (Basel)</em> 2023;13:3171 (<span class="cc-tag">CC-BY 4.0</span>)</div>
+            </div>
+            <div id="p1anat-thymoma" style="width:100%; text-align:center; display:none;">
+              <img class="rad-img" src="images/p1_juanpere_2013_fig18_thymoma_hilum_overlay.jpg" alt="Stage II thymoma with hilum overlay sign" />
+              <div class="rad-caption"><strong>Stage II Thymoma:</strong> Frontal CXR showing hilum-overlay sign with corresponding contrast-enhanced CT.</div>
+              <div class="rad-source">Source: Juanpere S et al., <em>Insights Imaging</em> 2013;4:29–52 (<span class="cc-tag">CC-BY</span>)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: PART 1 - RED FLAGS & IMAGING COMPARISON -->
+    <section class="slide" data-section="1" data-notes="Lead real film: 19-year-old T-LBL CXR -> CT encasing SVC/trachea (Gemnani, Cureus 2024; Nakai, Cureus 2024 — both CC-BY). Warn about supine positioning/sedation with stridor!">
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">Part 1: Mediastinum in ED <span class="time-tag">Red Flags</span></div>
+          <h2 class="slide-title">Red Flags of Mediastinal Mass</h2>
+          <p class="slide-subtitle">"Not all mediastinal masses are asymptomatic."</p>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-1-12">
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <div class="card danger">
+              <div class="card-title">🚨 Critical Red-Flag Symptoms</div>
+              <ul class="clean danger">
+                <li><strong>SVC syndrome</strong> (venous congestion, plethora)</li>
+                <li><strong>Facial swelling</strong> &amp; distended neck/chest veins</li>
+                <li><strong>Stridor</strong> &amp; <strong>Airway compression</strong> (worse supine!)</li>
+                <li><strong>Hoarseness</strong> (recurrent laryngeal nerve palsy)</li>
+                <li><strong>Dysphagia</strong> (oesophageal compression)</li>
+              </ul>
+            </div>
+            <div class="callout danger">
+              <strong>Key Point:</strong> "Not all mediastinal masses are asymptomatic." Beware laying patients flat for CT or sedating them if stridor/airway compression is present!
+            </div>
+          </div>
+
+          <div class="rad-viewer">
+            <div class="tab-row" id="medTabs">
+              <button class="tab-btn active" onclick="showTabImg('med', 'mass', this)">1. 19yo T-LBL CXR</button>
+              <button class="tab-btn" onclick="showTabImg('med', 'svc', this)">2. CECT: SVC Compression</button>
+            </div>
+            <div id="med-mass" style="width:100%; text-align:center;">
+              <img class="rad-img" src="images/p1_gemnani_2024_fig3_tlbl_cxr.jpg" alt="19-year-old T-LBL chest X-ray showing superior mediastinal mass" />
+              <div class="rad-caption"><strong>19yo T-LBL CXR:</strong> Bulky right upper/mid mediastinal mass extending above the clavicle (cervicothoracic sign) with right pleural effusion.</div>
+              <div class="rad-source">Source: Gemnani R et al., <em>Cureus</em> 2024;16:e54729 (<span class="cc-tag">CC-BY 4.0</span>)</div>
+            </div>
+            <div id="med-svc" style="width:100%; text-align:center; display:none;">
+              <img class="rad-img" src="images/p1_gemnani_2024_fig4_tlbl_ct_svc.jpg" alt="Contrast-enhanced CT showing mediastinal mass compressing SVC" />
+              <div class="rad-caption"><strong>Axial CECT Thorax:</strong> Anterior mediastinal mass (yellow arrow) compressing the superior vena cava (red arrow) &amp; central airway.</div>
+              <div class="rad-source">Source: Gemnani R et al., <em>Cureus</em> 2024;16:e54729 (<span class="cc-tag">CC-BY 4.0</span>)</div>
+            </div>
+          </div>
+        </div>
+        <details class="ref-collapsible">
+          <summary>📚 Part 1 References (Vancouver Style)</summary>
+          <ol class="vancouver-list">
+            <li>Ahuja J, Strange CD, Agrawal R, Erasmus LT, Truong MT. Approach to imaging of mediastinal masses. <em>Diagnostics (Basel)</em>. 2023;13(20):3171. <a href="https://doi.org/10.3390/diagnostics13203171" target="_blank">doi:10.3390/diagnostics13203171</a></li>
+            <li>Juanpere S, Cañete N, Ortuño P, Martínez S, Sanchez G, Bernado L. A diagnostic approach to the mediastinal masses. <em>Insights Imaging</em>. 2013;4(1):29-52. <a href="https://doi.org/10.1007/s13244-012-0201-0" target="_blank">doi:10.1007/s13244-012-0201-0</a></li>
+            <li>Gemnani R, Saboo K, Patil R, Kumar S, Acharya S. T-cell lymphoblastic lymphoma unveiling as superior vena cava syndrome in a 19-year-old male. <em>Cureus</em>. 2024;16(2):e54729. <a href="https://doi.org/10.7759/cureus.54729" target="_blank">doi:10.7759/cureus.54729</a></li>
+            <li>Nakai R, Aoki K, Matsumoto T, Miyashita N, Kurosawa H. Children with airway compressions caused by mediastinal tumors: a single-center case series. <em>Cureus</em>. 2024;16(8):e67710. <a href="https://doi.org/10.7759/cureus.67710" target="_blank">doi:10.7759/cureus.67710</a></li>
+          </ol>
+        </details>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: PART 2 - PNEUMOMEDIASTINUM CAUSES -->
+    <section class="slide" data-section="2" data-notes="Pneumomediastinum is very ED-friendly. Differentiate benign spontaneous (Macklin effect in asthma/valsalva) from lethal secondary causes (Boerhaave/trauma).">
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">Part 2: Pneumomediastinum</div>
+          <h2 class="slide-title">Pneumomediastinum: Causes</h2>
+          <p class="slide-subtitle">Spontaneous (usually benign) vs Secondary (potentially fatal)</p>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card success">
+            <div class="card-title"><span class="badge badge-success">Spontaneous</span> Alveolar Rupture (Macklin Effect)</div>
+            <ul class="clean success">
+              <li><strong>Asthma</strong> exacerbation</li>
+              <li><strong>Valsalva</strong> manoeuvre (weightlifting, straining, childbirth)</li>
+              <li><strong>Vomiting</strong> (always exclude Boerhaave!)</li>
+              <li>Severe <strong>coughing</strong></li>
+            </ul>
+            <p style="margin-top: 10px; font-size: 0.88rem; color: var(--text-muted);">
+              Air dissects along bronchovascular sheaths into the mediastinum. Often self-limiting if secondary causes are excluded.
+            </p>
+          </div>
+
+          <div class="card danger">
+            <div class="card-title"><span class="badge badge-danger">Secondary</span> Life-Threatening Breach</div>
+            <ul class="clean danger">
+              <li><strong>Trauma</strong> (blunt or penetrating chest/neck)</li>
+              <li><strong>Esophageal perforation</strong> (Boerhaave syndrome, iatrogenic)</li>
+              <li><strong>Tracheobronchial injury</strong></li>
+            </ul>
+            <div class="callout danger" style="margin-top: 12px;">
+              <strong>ED Rule:</strong> Never label pneumomediastinum "spontaneous" until you have actively screened for oesophageal or airway perforation.
+            </div>
+          </div>
+        </div>
+        <details class="ref-collapsible">
+          <summary>📚 Key Literature (Part 2 Overview)</summary>
+          <ol class="vancouver-list">
+            <li>Bejvan SM, Godwin JD. Pneumomediastinum: old signs and new signs. <em>AJR Am J Roentgenol</em>. 1996;166(5):1041-1048. <a href="https://doi.org/10.2214/ajr.166.5.8615238" target="_blank">doi:10.2214/ajr.166.5.8615238</a></li>
+            <li>Zylak CM, Standen JR, Barnes GR, Zylak CJ. Pneumomediastinum revisited. <em>Radiographics</em>. 2000;20(4):1043-1057. <a href="https://doi.org/10.1148/radiographics.20.4.g00jl131043" target="_blank">doi:10.1148/radiographics.20.4.g00jl131043</a></li>
+            <li>Sakai M, Hiyama T, Kuno H, et al. Thoracic abnormal air collections in patients in the intensive care unit: radiograph findings correlated with CT. <em>Insights Imaging</em>. 2020;11(1):35. <a href="https://doi.org/10.1186/s13244-020-0838-z" target="_blank">doi:10.1186/s13244-020-0838-z</a></li>
+          </ol>
+        </details>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: PART 2 - PNEUMOMEDIASTINUM CXR FINDINGS (6-GROUP REDESIGN) -->
+    <section class="slide" data-section="2" data-notes="Expanded to ~20 plain-film signs across 6 toggle groups! Emphasize: lateral film is mandatory, and plain films are normal in up to ~30% of pneumomediastinum—CT if suspicion persists.">
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">Part 2: Pneumomediastinum <span class="time-tag">CXR Signs &amp; Mimics</span></div>
+          <h2 class="slide-title">Plain-Film Signs of Pneumomediastinum (~20 Signs)</h2>
+          <p class="slide-subtitle">Unifying mechanism: air outlines a structure that is normally invisible or silhouetted</p>
+        </div>
+      </div>
+      <div class="slide-body" style="justify-content: flex-start;">
+        <div class="grid-1-12" style="align-items: start;">
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <div class="tab-row" id="pneumoTabs">
+              <button class="tab-btn active" style="padding: 4px 9px; font-size: 0.84rem;" onclick="selectPneumoGroup('all', this)">All</button>
+              <button class="tab-btn" style="padding: 4px 9px; font-size: 0.84rem;" onclick="selectPneumoGroup('vessels', this)">A. Vessels/Airways</button>
+              <button class="tab-btn" style="padding: 4px 9px; font-size: 0.84rem;" onclick="selectPneumoGroup('diaphragm', this)">B. Diaphragm</button>
+              <button class="tab-btn" style="padding: 4px 9px; font-size: 0.84rem;" onclick="selectPneumoGroup('heart', this)">C. Heart</button>
+              <button class="tab-btn" style="padding: 4px 9px; font-size: 0.84rem;" onclick="selectPneumoGroup('outside', this)">D. Outside</button>
+              <button class="tab-btn" style="padding: 4px 9px; font-size: 0.84rem;" onclick="selectPneumoGroup('mimics', this)">E. Mimics</button>
+            </div>
+
+            <div class="card" id="pneumoDetailCard" style="padding: 11px 14px;">
+              <div class="card-title" id="pneumoDetailTitle" style="font-size: 1.05rem; margin-bottom: 6px;">🔍 All Plain-Film Sign Groups</div>
+              <ul class="clean" id="pneumoDetailList" style="gap: 4px;">
+                <li style="font-size: 0.9rem; line-height: 1.34;"><strong>A. Vessels/Airways:</strong> Tubular artery, Ring-around-artery/aorta, Double bronchial wall, Brachiocephalic V, Macklin streaks</li>
+                <li style="font-size: 0.9rem; line-height: 1.34;"><strong>B. Diaphragm:</strong> Continuous diaphragm, Continuous L hemidiaphragm, Naclerio's V, Extrapleural air, IPL air</li>
+                <li style="font-size: 0.9rem; line-height: 1.34;"><strong>C. Heart:</strong> Pneumoprecardium, Retrosternal lucency (lat), Earth-heart (tension!)</li>
+                <li style="font-size: 0.9rem; line-height: 1.34;"><strong>D. Outside:</strong> Thymic/spinnaker-sail, Subcutaneous emphysema, Infra-azygos gas</li>
+                <li style="font-size: 0.9rem; line-height: 1.34;"><strong>E. Mimics:</strong> Medial pneumothorax, Pneumopericardium, Mach band, Anterior junction line / IABP</li>
+              </ul>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+              <div class="callout" style="padding: 8px 11px; font-size: 0.88rem; line-height: 1.34;">
+                <strong>📐 Lateral Film Mandatory:</strong> Markedly increases yield (pneumoprecardium &amp; ring-around-artery).
+              </div>
+              <div class="callout danger" style="padding: 8px 11px; font-size: 0.88rem; line-height: 1.34;">
+                <strong>⚠️ ~30% Normal CXR:</strong> Normal film does not exclude it — order CT if suspicion persists!
+              </div>
+            </div>
+          </div>
+
+          <div class="rad-viewer">
+            <div class="tab-row" id="pneumoImgTabs">
+              <button class="tab-btn active" onclick="showPneumoImg('cont_cxr', this)">Continuous Diaphragm (CXR)</button>
+              <button class="tab-btn" onclick="showPneumoImg('cont_ct', this)">Coronal CT</button>
+              <button class="tab-btn" onclick="showPneumoImg('tubular', this)">Tubular Artery</button>
+              <button class="tab-btn" onclick="showPneumoImg('ring', this)">Ring-Around-Artery</button>
+              <button class="tab-btn" onclick="showPneumoImg('naclerio', this)">Naclerio's V</button>
+              <button class="tab-btn" onclick="showPneumoImg('ipl', this)">IPL Air</button>
+              <button class="tab-btn" onclick="showPneumoImg('mimic', this)">Pneumopericardium</button>
+            </div>
+            <img id="pneumoRealImg" class="rad-img" src="images/p2_schmitt_2011_fig1_continuous_diaphragm_cxr.jpg" alt="Continuous diaphragm sign on chest radiograph" />
+            <div class="rad-caption" id="pneumoImgCap"><strong>Continuous Diaphragm Sign (CXR):</strong> Air beneath the inferior cardiac border outlines the central diaphragm continuously across the midline.</div>
+            <div class="rad-source" id="pneumoImgSrc">Source: Schmitt ER, Burg MD. <em>West J Emerg Med</em> 2011;12:526–527 (<span class="cc-tag">CC-BY-NC 4.0</span>)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: PART 2 - BOERHAAVE SYNDROME (MACKLER TRIAD, FREQUENCY, SITE-SIDE RULE) -->
+    <section class="slide" data-section="2" data-notes="Emphasize Mackler's triad (present in only ~14-50%), plain-film frequencies (effusion ~91%, pneumothorax ~80%, normal ~12%), and the Site-Side rule.">
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">Part 2: Pneumomediastinum <span class="time-tag">Boerhaave Syndrome</span></div>
+          <h2 class="slide-title">When is Pneumomediastinum Dangerous? (Boerhaave)</h2>
+          <p class="slide-subtitle">Clinical recognition (Mackler's triad) &amp; plain-film pleural consequences</p>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">📊 Plain-Film Signs of Boerhaave (Frequency)</div>
+            <table class="mini-table">
+              <thead><tr><th>Plain-Film Finding</th><th>Approx. %</th><th>Teaching Note</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Pleural effusion</strong></td><td>~91%</td><td>Left ~90% (distal); bilat 5–10%</td></tr>
+                <tr><td><strong>Pneumothorax</strong></td><td>~80%</td><td>Often + effusion → hydropneumothorax</td></tr>
+                <tr><td><strong>Subcutaneous emphysema</strong></td><td>~66%</td><td>Neck/chest wall; palpable crepitus</td></tr>
+                <tr><td><strong>Pneumomediastinum / Naclerio V</strong></td><td>~20%</td><td>Specific but insensitive</td></tr>
+                <tr><td><strong>Normal CXR</strong></td><td><strong>~12%</strong></td><td>Air needs ≥1h; effusion several hrs</td></tr>
+              </tbody>
+            </table>
+            <p style="font-size: 0.94rem; color: var(--text-muted); margin-top: 8px;">
+              Also check: <strong>mediastinal widening</strong>, <strong>air–fluid level</strong>, <strong>LLL consolidation</strong>, &amp; <strong>prevertebral air</strong> (cervical tears).
+            </p>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <div class="card danger">
+              <div class="card-title">🔺 Mackler's Triad (Classic Presentation)</div>
+              <ul class="clean danger">
+                <li><strong>1. Vomiting</strong> (forceful retching / emesis)</li>
+                <li><strong>2. Lower thoracic chest pain</strong> (severe, sudden)</li>
+                <li><strong>3. Subcutaneous emphysema</strong> (neck / chest wall crepitus)</li>
+              </ul>
+              <p style="font-size: 0.94rem; color: var(--text-muted); margin-top: 6px;">
+                <strong>Pitfall:</strong> Full triad is present in only <strong>~14–50%</strong> of cases — its absence never excludes Boerhaave!
+              </p>
+            </div>
+
+            <div class="card warning">
+              <div class="card-title">🧭 Site–Side Rule (AJR 1985)</div>
+              <ul class="clean warning">
+                <li><strong>Distal oesophagus</strong> → <strong>Left</strong> effusion / hydropneumothorax</li>
+                <li><strong>Mid-thoracic</strong> (right pleura) → <strong>Right</strong> hydropneumothorax (atypical, often missed!)</li>
+                <li><strong>Cervical</strong> → Neck crepitus &amp; prevertebral gas</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: PART 2 - BOERHAAVE FAILURE MODES & ACTION -->
+    <section class="slide" data-section="2" data-notes="Show the real missed supine film (PMC11346675) and discuss tension hydropneumothorax (PMC6083431) and the CMAJ 2021 Naclerio V case.">
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">Part 2: Pneumomediastinum <span class="time-tag">ED Failure Modes</span></div>
+          <h2 class="slide-title">Boerhaave in the ED: Don't Discharge These Films</h2>
+          <p class="slide-subtitle">Which side, and would you discharge this? Look again at the supine film</p>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-1-12">
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <div class="card danger">
+              <div class="card-title">🏥 Real-World ED Failure Modes</div>
+              <ul class="clean danger">
+                <li><strong>Missed supine film:</strong> 18yo labelled "gastritis" — subtle pneumomediastinum missed on supine CXR until radiologist callback (PMC11346675)</li>
+                <li><strong>Tension hydropneumothorax:</strong> "White-out with shift" after emesis — needle yielded air + food debris (PMC6083431)</li>
+              </ul>
+            </div>
+
+            <div class="flow">
+              <div class="flow-node">Pneumomediastinum</div>
+              <span class="flow-arrow">→</span>
+              <div class="flow-node">Vomiting / Pain / Effusion?</div>
+              <span class="flow-arrow">→</span>
+              <div class="flow-node alert">NPO + IV Abx + CT ± Contrast Esophagography</div>
+            </div>
+          </div>
+
+          <div class="rad-viewer">
+            <div class="tab-row">
+              <button class="tab-btn active" onclick="showTabImg('p2boer', 'cxr', this)">1. Missed Supine CXR</button>
+              <button class="tab-btn" onclick="showTabImg('p2boer', 'ct', this)">2. Axial CECT Confirmation</button>
+            </div>
+            <div id="p2boer-cxr" style="width:100%; text-align:center;">
+              <img class="rad-img" src="images/p2_boerhaave_2024_fig1_missed_supine_cxr.jpg" alt="Missed supine CXR showing pneumomediastinum" />
+              <div class="rad-caption"><strong>Missed Supine CXR:</strong> Subtle mediastinal air (yellow arrow) initially overlooked in an 18yo discharged as "gastritis".</div>
+              <div class="rad-source">Source: Morgom M et al., <em>Cureus</em> 2024;16:e65482 (<span class="cc-tag">CC-BY 4.0</span>)</div>
+            </div>
+            <div id="p2boer-ct" style="width:100%; text-align:center; display:none;">
+              <img class="rad-img" src="images/p2_boerhaave_2024_fig2_cect_pneumomediastinum.jpg" alt="Axial CECT confirming pneumomediastinum" />
+              <div class="rad-caption"><strong>Axial CECT Thorax:</strong> Lobulated mediastinal air collection (yellow arrow) confirming oesophageal perforation.</div>
+              <div class="rad-source">Source: Morgom M et al., <em>Cureus</em> 2024;16:e65482 (<span class="cc-tag">CC-BY 4.0</span>)</div>
+            </div>
+          </div>
+        </div>
+
+        <details class="ref-collapsible">
+          <summary>📚 Part 2 References (Vancouver Style)</summary>
+          <ol class="vancouver-list">
+            <li>Bejvan SM, Godwin JD. Pneumomediastinum: old signs and new signs. <em>AJR Am J Roentgenol</em>. 1996;166(5):1041-1048. <a href="https://doi.org/10.2214/ajr.166.5.8615238" target="_blank">doi:10.2214/ajr.166.5.8615238</a></li>
+            <li>Zylak CM, Standen JR, Barnes GR, Zylak CJ. Pneumomediastinum revisited. <em>Radiographics</em>. 2000;20(4):1043-1057. <a href="https://doi.org/10.1148/radiographics.20.4.g00jl131043" target="_blank">doi:10.1148/radiographics.20.4.g00jl131043</a></li>
+            <li>Schmitt ER, Burg MD. Continuous diaphragm sign. <em>West J Emerg Med</em>. 2011;12(4):526-527. <a href="https://doi.org/10.5811/westjem.2011.4.2283" target="_blank">doi:10.5811/westjem.2011.4.2283</a></li>
+            <li>Chew FY, Yang ST. Boerhaave syndrome. <em>CMAJ</em>. 2021;193(38):E1499. <a href="https://doi.org/10.1503/cmaj.202893" target="_blank">doi:10.1503/cmaj.202893</a></li>
+            <li>Han SY, McElvein RB, Aldrete JS, Tishler JM. Perforation of the esophagus: correlation of site and cause with plain film findings. <em>AJR Am J Roentgenol</em>. 1985;145(3):537-540. <a href="https://doi.org/10.2214/ajr.145.3.537" target="_blank">doi:10.2214/ajr.145.3.537</a></li>
+            <li>Sakai M, Hiyama T, Kuno H, et al. Thoracic abnormal air collections in patients in the intensive care unit: radiograph findings correlated with CT. <em>Insights Imaging</em>. 2020;11(1):35. <a href="https://doi.org/10.1186/s13244-020-0838-z" target="_blank">doi:10.1186/s13244-020-0838-z</a></li>
+            <li>Collignon A, Dumitriu D. Retrocardiac lucency in neonates: air trapped in the pulmonary ligament. <em>J Belg Soc Radiol</em>. 2021;105(1):4. <a href="https://doi.org/10.5334/jbsr.2338" target="_blank">doi:10.5334/jbsr.2338</a></li>
+            <li>Rassameehiran S, Klomjit S, Nugent K. Right-sided hydropneumothorax as a presenting symptom of Boerhaave's syndrome. <em>Proc (Bayl Univ Med Cent)</em>. 2015;28(3):344-346 (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4462217/" target="_blank">PMC4462217</a>); Lieu MT et al. <em>Respir Med Case Rep</em>. 2018;25:100-103 (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6083431/" target="_blank">PMC6083431</a>); Morgom M et al. <em>Cureus</em>. 2024;16(7):e65482 (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11346675/" target="_blank">PMC11346675</a>).</li>
+          </ol>
+        </details>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: PART 3 - HAEMOPTYSIS DEFINITION & SEVERITY -->
+    <section class="slide" data-section="3" data-notes="Highest-yield section. Explain WHY volume thresholds fail (dead space is only ~150 mL; patients drown before exsanguinating) and teach the modern classification: Life-Threatening vs Non-Life-Threatening.">
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">Part 3: Haemoptysis <span class="time-tag">Highest Yield</span></div>
+          <h2 class="slide-title">Definition &amp; Modern Severity Classification</h2>
+          <p class="slide-subtitle">Why volume-based cut-offs fail — classify by physiologic impact &amp; reserve</p>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card warning">
+            <div class="card-title">❓ Why Classic Volume Cut-Offs Fail</div>
+            <ul class="clean warning">
+              <li><strong>Anatomical dead space is only ~150 mL:</strong> A small volume of retained blood rapidly floods the tracheobronchial tree — patients <strong>asphyxiate</strong> long before hypovolaemic shock.</li>
+              <li><strong>Unreliable estimation:</strong> Patients misjudge expectorated volume; swallowed blood or retained endobronchial clot is hidden.</li>
+              <li><strong>Reserve matters:</strong> 100 mL may be fatal in severe COPD/ILD or single lung, yet tolerated in a healthy young adult.</li>
+              <li><strong>Arbitrary thresholds:</strong> Historical "massive" definitions vary wildly (100–600 mL/24 h) and delay action.</li>
+            </ul>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <div class="card success">
+              <div class="card-title"><span class="badge badge-success">Non-Life-Threatening</span> Mild / Moderate</div>
+              <p style="color: var(--text-muted); font-size: 1rem; line-height: 1.45;">
+                Blood-streaked sputum or small-to-moderate frank blood <strong>without</strong> airway obstruction, hypoxaemia, or haemodynamic instability (stable vitals &amp; adequate reserve).
+              </p>
+            </div>
+            <div class="card danger">
+              <div class="card-title"><span class="badge badge-danger">Life-Threatening ("Massive")</span></div>
+              <ul class="clean danger">
+                <li>Causes <strong>airway obstruction, hypoxaemia, or shock</strong></li>
+                <li>OR high-rate bleeding (e.g. <strong>≥100–200 mL/24 h</strong> or &gt;100 mL/h)</li>
+                <li>OR any significant bleed with <strong>poor cardiopulmonary reserve</strong></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout accent">
+          <strong>Modern ED Paradigm:</strong> Replace "How many mL?" with <strong>3 bedside questions</strong> — (1) Is the airway threatened? (2) Is gas exchange/haemodynamics impaired? (3) Does the patient have poor lung reserve?
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: PART 3 - CAUSES IN HONG KONG -->
+    <section class="slide" data-section="3" data-notes="Local epidemiology matters: bronchiectasis, pneumonia, TB, and malignancy are the big 4 in Hong Kong. Never forget PE, AVM, and vasculitis as dangerous mimics.">
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">Part 3: Haemoptysis <span class="time-tag">Local Epidemiology</span></div>
+          <h2 class="slide-title">Causes of Haemoptysis in Hong Kong</h2>
+          <p class="slide-subtitle">Differentiating common local aetiologies from dangerous vascular mimics</p>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card accent">
+            <div class="card-title">🏥 Common in Hong Kong</div>
+            <ul class="clean">
+              <li><strong>Bronchiectasis</strong> (post-infective, very common)</li>
+              <li><strong>Pneumonia</strong> (acute necrotizing / bacterial)</li>
+              <li><strong>Tuberculosis (TB)</strong> — active or post-TB sequelae (e.g. Rasmussen aneurysm, aspergilloma)</li>
+              <li><strong>Malignancy</strong> (bronchogenic carcinoma)</li>
+            </ul>
+          </div>
+
+          <div class="card danger">
+            <div class="card-title">⚠️ Dangerous (Don't Miss)</div>
+            <ul class="clean danger">
+              <li><strong>Pulmonary Embolism (PE)</strong> — pulmonary infarction</li>
+              <li><strong>Arteriovenous Malformation (AVM)</strong></li>
+              <li><strong>Vasculitis</strong> (e.g. GPA, Goodpasture / diffuse alveolar haemorrhage)</li>
+            </ul>
+            <div class="callout danger" style="margin-top: 12px;">
+              Always check coagulation, renal function/urinalysis if DAH suspected, and TB isolation precautions!
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: PART 3 - ED FELLOW VIVA: AIRWAY & RESUSCITATION -->
+    <section class="slide" data-section="3" data-notes="ED Fellow Viva level: ask Q1-Q3 first and click each question to reveal the structured viva answer.">
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">Part 3: Haemoptysis <span class="time-tag">ED Fellow Viva • Resuscitation</span></div>
+          <h2 class="slide-title">ED Fellow Viva: Airway &amp; Resuscitation in Massive Haemoptysis</h2>
+          <p class="slide-subtitle">Click each viva question to reveal the structured answer</p>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-1-12">
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <details class="viva-qa danger">
+              <summary>Q1. How do you secure the airway?</summary>
+              <div class="viva-a">
+                <ul>
+                  <li><strong>Tube choice:</strong> Use the largest practical single-lumen ETT (ideally <strong>8.0 mm or larger</strong>) to permit therapeutic bronchoscopy, clot extraction, and bronchial-blocker placement.</li>
+                  <li><strong>Preparation &amp; laryngoscopy:</strong> Have two large-bore suction devices ready (plus a meconium aspirator on the ETT) and use the technique most likely to achieve rapid first-pass success; <strong>direct laryngoscopy</strong> is preferable in a flooded airway as blood obscures video optics.</li>
+                  <li><strong>Pre-intubation ventilation:</strong> Avoid vigorous bag-mask ventilation to prevent forcing blood into the unaffected lung.</li>
+                  <li><strong>Lung isolation:</strong> If the bleeding side is known and gas exchange remains inadequate, perform bronchoscopically guided mainstem intubation of the non-bleeding lung (beware right mainstem placement occluding the early RUL bronchus); if unknown, keep the ETT above the carina.</li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="viva-qa warning">
+              <summary>Q2. What should be done immediately at the bedside?</summary>
+              <div class="viva-a">
+                <ul>
+                  <li><strong>Early escalation:</strong> Call senior ED, anaesthetic, respiratory, IR, and critical-care support immediately.</li>
+                  <li><strong>Positioning &amp; oxygenation:</strong> Place the suspected bleeding lung down; deliver high-flow oxygen via a non-rebreather mask as a bridge, keeping a low threshold to intubate rather than escalating to HFNC.</li>
+                  <li><strong>Access &amp; blood products:</strong> Establish two large-bore IVs; send FBC, coagulation profile, fibrinogen, and group and crossmatch; activate the massive transfusion protocol; reverse anticoagulation or correct coagulopathy promptly.</li>
+                  <li><strong>Adjuncts:</strong> Consider nebulised or IV TXA without delaying definitive haemorrhage control.</li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="viva-qa">
+              <summary>Q3. Double-lumen or single-lumen ETT in the ED?</summary>
+              <div class="viva-a">
+                <ul>
+                  <li><strong>Preferred tube:</strong> Large single-lumen ETT (<strong>8.0 mm or larger</strong>) — familiar, permits therapeutic bronchoscopy and bronchial blockers, and allows effective clot suction.</li>
+                  <li><strong>Double-lumen tube (DLT) drawbacks:</strong> Difficult to place during active bleeding, requires specialist expertise and bronchoscopic confirmation, and has narrow lumens that easily obstruct with clot.</li>
+                  <li><strong>Clinical role:</strong> Usually unsuitable for emergency haemoptysis, though not absolutely contraindicated in experienced hands.</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+
+          <div class="rad-viewer">
+            <svg viewBox="0 0 360 235">
+              <rect width="360" height="235" fill="#05080f"/>
+              <rect x="45" y="38" width="270" height="160" rx="35" fill="#0c1424" stroke="#475569" stroke-width="2"/>
+              <ellipse cx="180" cy="86" rx="95" ry="29" fill="rgba(16,185,129,0.22)" stroke="#10b981" stroke-width="2.5"/>
+              <text x="180" y="90" fill="#6ee7b7" font-size="12.5" font-weight="800" text-anchor="middle">GOOD LUNG UP (Protected &amp; Ventilated)</text>
+              <ellipse cx="180" cy="150" rx="95" ry="29" fill="rgba(244,63,94,0.32)" stroke="#f43f5e" stroke-width="2.5"/>
+              <text x="180" y="154" fill="#fecdd3" font-size="12.5" font-weight="800" text-anchor="middle">BLEEDING LUNG DOWN (Gravity Traps Blood)</text>
+              <path d="M335,68 L335,168 M328,158 L335,168 L342,158" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
+              <text x="335" y="58" fill="#f59e0b" font-size="10" font-weight="700" text-anchor="middle">Gravity</text>
+              <text x="180" y="220" fill="#94a3b8" font-size="11" text-anchor="middle">Lateral Decubitus Positioning in Massive Haemoptysis</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: PART 3 - ED FELLOW VIVA: CTA, BRONCHOSCOPY & BAE -->
+    <section class="slide" data-section="3" data-notes="ED Fellow Viva level: ask Q4-Q6 first and click each question to reveal the structured viva answer.">
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">Part 3: Haemoptysis <span class="time-tag">ED Fellow Viva • Definitive Control</span></div>
+          <h2 class="slide-title">ED Fellow Viva: CTA, Bronchoscopy &amp; Embolization (BAE)</h2>
+          <p class="slide-subtitle">Click each viva question to reveal the structured answer</p>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-1-12">
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <details class="viva-qa">
+              <summary>Q4. Once stabilised, what investigation should the ED arrange?</summary>
+              <div class="viva-a">
+                <ul>
+                  <li><strong>Imaging protocol:</strong> Arrange a CTA thorax with systemic arterial-phase imaging and thin-section multiplanar/MIP reconstructions (never delay airway or haemorrhage control in unstable patients).</li>
+                  <li><strong>Diagnostic role:</strong> Identifies underlying causes (bronchiectasis, TB, tumour, pulmonary-artery lesions), suggests the bleeding side, and maps hypertrophied bronchial arteries, ectopic origins, and non-bronchial systemic collaterals.</li>
+                  <li><strong>Key limitations:</strong> Complementary to bronchoscopy (a negative CTA does not exclude a bronchial source); active contrast extravasation appears in only <strong>4–11%</strong> of cases, so bronchoscopy and angiography remain essential for localisation.</li>
+                  <li><strong>Abnormal artery criteria:</strong> Bronchial artery <strong>&gt;2 mm</strong>, excessive tortuosity, or a vessel traceable from origin to hilum even if &lt;2 mm.</li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="viva-qa warning">
+              <summary>Q5. When should the ED activate bronchoscopy and IR?</summary>
+              <div class="viva-a">
+                <ul>
+                  <li><strong>Timing:</strong> Activate both pathways early in life-threatening haemoptysis.</li>
+                  <li><strong>Bronchoscopy:</strong> Provides airway clearance, clot extraction, side localisation, and temporary control (wedging, cold saline, topical vasoconstrictors, balloon tamponade); rigid bronchoscopy offers superior suction when available.</li>
+                  <li><strong>IR (BAE):</strong> Principal definitive treatment, as ~90% of massive haemoptysis arises from bronchial or non-bronchial systemic arteries.</li>
+                  <li><strong>Complications:</strong> Non-target systemic/cerebral embolisation and spinal cord infarction (~0.2% in modern nationwide data vs. 1.4–6.5% in older series; reduced by superselective catheter placement distal to dorsal branches and using particles <strong>&gt;350 µm</strong>).</li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="viva-qa danger">
+              <summary>Q6. What if bleeding continues despite BAE?</summary>
+              <div class="viva-a">
+                <ul>
+                  <li><strong>Reassessment:</strong> Re-evaluate airway patency, bleeding side, and CTA for missed non-bronchial systemic or pulmonary-artery sources.</li>
+                  <li><strong>Pulmonary-artery sources:</strong> BAE only occludes systemic vessels; in cavitary TB, suspect a <strong>Rasmussen aneurysm</strong> (pulmonary-artery pseudoaneurysm) requiring targeted pulmonary-artery endovascular occlusion.</li>
+                  <li><strong>Repeat &amp; bridge measures:</strong> Consider repeat systemic embolisation, further bronchoscopic tamponade (e.g., bronchial blocker), and VV-ECMO as a bridge in refractory hypoxaemia.</li>
+                  <li><strong>Cardiothoracic surgery:</strong> Involve early; emergency resection carries high mortality and is reserved for salvage or anatomically correctable lesions (major airway/vascular trauma or resectable central tumours).</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+
+          <div class="rad-viewer">
+            <div class="tab-row">
+              <button class="tab-btn active" onclick="showTabImg('p3bae', 'pre', this)">1. Hypertrophic Bronchial Artery</button>
+              <button class="tab-btn" onclick="showTabImg('p3bae', 'post', this)">2. Post-Embolization</button>
+            </div>
+            <div id="p3bae-pre" style="width:100%; text-align:center;">
+              <img class="rad-img" src="images/p3_samara_2011_fig1_hypertrophic_bronchial_artery.jpg" alt="Selective catheterization of hypertrophic right bronchial artery" />
+              <div class="rad-caption"><strong>Pre-BAE Angiogram:</strong> Selective catheterization of a hypertrophic, tortuous right bronchial artery with pathologic hypervascularity.</div>
+              <div class="rad-source">Source: Samara KD et al., <em>J Med Case Rep</em> 2011;5:58 (<span class="cc-tag">CC-BY 2.0</span>)</div>
+            </div>
+            <div id="p3bae-post" style="width:100%; text-align:center; display:none;">
+              <img class="rad-img" src="images/p3_samara_2011_fig2_post_embolization.jpg" alt="Post-embolization elimination of pathologic hypervascularity" />
+              <div class="rad-caption"><strong>Post-BAE Angiogram:</strong> Elimination of pathologic hypervascularity after microsphere embolization.</div>
+              <div class="rad-source">Source: Samara KD et al., <em>J Med Case Rep</em> 2011;5:58 (<span class="cc-tag">CC-BY 2.0</span>)</div>
+            </div>
+          </div>
+        </div>
+
+        <details class="ref-collapsible">
+          <summary>📚 Part 3 References (Vancouver Style)</summary>
+          <ol class="vancouver-list">
+            <li>Larici AR, Franchi P, Occhipinti M, et al. Diagnosis and management of hemoptysis. <em>Diagn Interv Radiol</em>. 2014;20(4):299-309. <a href="https://doi.org/10.5152/dir.2014.13426" target="_blank">doi:10.5152/dir.2014.13426</a></li>
+            <li>Samara KD, Tsetis D, Antoniou KM, Protopapadakis C, Maltezakis G, Siafakas NM. Bronchial artery embolization for management of massive cryptogenic hemoptysis: a case series. <em>J Med Case Rep</em>. 2011;5:58. <a href="https://doi.org/10.1186/1752-1947-5-58" target="_blank">doi:10.1186/1752-1947-5-58</a></li>
+            <li>Anuradha C, Shyamkumar NK, Vinu M, Babu NR, Christopher DJ. Outcomes of bronchial artery embolization for life-threatening hemoptysis due to tuberculosis and post-tuberculosis sequelae. <em>Diagn Interv Radiol</em>. 2012;18(1):96-101. <a href="https://doi.org/10.4261/1305-3825.DIR.3876-11.2" target="_blank">doi:10.4261/1305-3825.DIR.3876-11.2</a></li>
+            <li>de la Morena Molina JD, Díez Tascón Á, González Nieto CJ, et al. Endovascularly treatable causes of hemoptysis: guide for emergency radiologists. <em>Radiographics</em>. 2025;45:e250008. <a href="https://doi.org/10.1148/rg.250008" target="_blank">doi:10.1148/rg.250008</a></li>
+          </ol>
+        </details>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: PART 4 - APPROACH TO NEWLY FOUND LUNG MASS -->
+    <section class="slide" data-section="4" data-notes="Very practical for ED flow: not every lung mass needs admission! Use the interactive red-flag checklist to decide admission vs fast-track outpatient pathway (Fleischner 2017).">
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">Part 4: Lung Mass in ED</div>
+          <h2 class="slide-title">Approach to Newly Found Lung Mass</h2>
+          <p class="slide-subtitle">Question: What is your next step? Not all patients need admission.</p>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">🏥 Does Patient Need Admission? (Check Red Flags)</div>
+            <div style="display: flex; flex-direction: column; gap: 8px;" id="admitChecklist">
+              <label class="check-item"><input type="checkbox" onchange="updateAdmitDecision()"> Sepsis / post-obstructive pneumonia?</label>
+              <label class="check-item"><input type="checkbox" onchange="updateAdmitDecision()"> Hypoxia / respiratory distress?</label>
+              <label class="check-item"><input type="checkbox" onchange="updateAdmitDecision()"> Massive pleural effusion?</label>
+              <label class="check-item"><input type="checkbox" onchange="updateAdmitDecision()"> SVC syndrome?</label>
+              <label class="check-item"><input type="checkbox" onchange="updateAdmitDecision()"> Airway compromise / stridor?</label>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 12px; justify-content: center;">
+            <div class="card success" id="admitResultCard">
+              <div class="card-title" id="admitResultTitle">✅ If NO Red Flags → Outpatient Pathway Possible</div>
+              <p id="admitResultText" style="font-size: 1.02rem; color: var(--text-muted); line-height: 1.5;">
+                Stable, asymptomatic or mild chronic symptoms? Arrange <strong>outpatient CT thorax + fast-track Respiratory / Lung Cancer clinic</strong>, clear safety-netting, and document follow-up.
+              </p>
+            </div>
+            <div class="callout">
+              <strong>Always:</strong> Compare with <strong>prior CXRs</strong> if available—stability over 2+ years vs brand new lesion changes urgency dramatically (Fleischner 2017).
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 13: PART 4 - WHAT TO DO WITH AI-TAGGED LUNG MASS -->
+    <section class="slide" data-section="4" data-notes="Walk through all 3 clinical scenarios clearly and reinforce: AI is a second reader, not a final diagnosis.">
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">Part 4: Lung Mass in ED <span class="time-tag">AI-CXR Workflow</span></div>
+          <h2 class="slide-title">What to Do with an AI-Tagged Lung Mass</h2>
+          <p class="slide-subtitle">Practical workflow when AI flags a suspicious opacity on ED CXR</p>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-1-12">
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <div class="card success">
+              <div class="card-title"><span class="badge badge-success">Scenario 1</span> AI + Radiologist Agree</div>
+              <p style="font-size: 1rem; color: var(--text-muted);">Proceed to <strong>CT Thorax</strong> (inpatient vs fast-track outpatient based on red flags).</p>
+            </div>
+            <div class="card warning">
+              <div class="card-title"><span class="badge badge-warning">Scenario 2</span> AI Positive, Junior Unsure</div>
+              <p style="font-size: 1rem; color: var(--text-muted);">Zoom/windowing, compare prior films, <strong>senior review</strong>, consider CT thorax.</p>
+            </div>
+            <div class="card accent">
+              <div class="card-title"><span class="badge badge-accent">Scenario 3</span> AI Positive, Radiologist Normal</div>
+              <p style="font-size: 1rem; color: var(--text-muted);">Consider <strong>false positives</strong> (nipple shadow, rib overlap, bone island). Correlate clinically!</p>
+            </div>
+            <div class="callout danger" style="text-align: center; font-size: 1.06rem;">
+              <strong>Core Teaching Point:</strong> "AI is a <strong>second reader</strong>, not a final diagnosis."
+            </div>
+          </div>
+
+          <div class="rad-viewer">
+            <img class="rad-img" src="images/p4_diagnostics_2024_fig2_ai_cxr_pnx_effusion.jpg" alt="AI-CXR detecting pneumothorax and pleural effusion" />
+            <div class="rad-caption"><strong>AI Overlay Example:</strong> Automated contour highlighting of right pneumothorax and bilateral pleural effusions on ED CXR.</div>
+            <div class="rad-source">Source: López Alcolea J et al., <em>Diagnostics (Basel)</em> 2024;14:2592 (<span class="cc-tag">CC-BY 4.0</span>)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 14: PART 4 - ED AI-CXR VS CT CORRELATION -->
+    <section class="slide" data-section="4" data-notes="Dedicated discussion of ED AI-CXR vs CT correlation from López Alcolea et al., Diagnostics 2024: True positive, false doubtful, and false negative cases.">
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">Part 4: Lung Mass in ED <span class="time-tag">AI-CXR vs CT</span></div>
+          <h2 class="slide-title">ED AI-CXR vs CT: True Positive, False Doubtful &amp; False Negative</h2>
+          <p class="slide-subtitle">Correlating AI-CXR performance against gold-standard CT in Emergency Department referrals</p>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-1-12">
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <div class="card success">
+              <div class="card-title"><span class="badge badge-success">True Positive</span> AI Flags + CT Confirms</div>
+              <p style="font-size: 1rem; color: var(--text-muted);">High-probability AI contours accelerate detection of nodules, consolidation, pneumothorax, or effusion — guiding timely CT staging.</p>
+            </div>
+            <div class="card warning">
+              <div class="card-title"><span class="badge badge-warning">False Doubtful</span> Equivocal AI → Normal / Benign on CT</div>
+              <p style="font-size: 1rem; color: var(--text-muted);">Intermediate / "doubtful" AI scores often arise from composite shadows, osteophytes, or vessels; CT resolves uncertainty and prevents unnecessary admissions.</p>
+            </div>
+            <div class="card danger">
+              <div class="card-title"><span class="badge badge-danger">False Negative</span> Missed by AI → Caught on CT</div>
+              <p style="font-size: 1rem; color: var(--text-muted);">Subtle apical, retrocardiac, small cavitating, or sub-pleural lesions can score below threshold — <strong>clinical suspicion + CT still override a negative AI</strong>.</p>
+            </div>
+          </div>
+
+          <div class="rad-viewer">
+            <img class="rad-img" src="images/p4_diagnostics_2024_fig4_ai_cxr_ct_correlation.jpg" alt="ED chest radiographs with AI analysis and CT correlation" />
+            <div class="rad-caption"><strong>ED AI-CXR vs CT:</strong> True positive, false doubtful, and false negative AI-CXR cases correlated with sagittal, coronal, and axial CT.</div>
+            <div class="rad-source">Source: López Alcolea J et al., <em>Diagnostics (Basel)</em> 2024;14:2592 (<span class="cc-tag">CC-BY 4.0</span>)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 15: PART 4 - IMPORTANT AI MISSES -->
+    <section class="slide" data-section="4" data-notes="Show the real apical Pancoast CXR (Laouar 2025, Cureus CC-BY) and link to BMJ Case Rep 2012 (shoulder pain, normal shoulder films).">
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">Part 4: Lung Mass in ED <span class="time-tag">Blind Spots</span></div>
+          <h2 class="slide-title">Important AI (and Human) Misses</h2>
+          <p class="slide-subtitle">Four classic CXR review areas you must inspect deliberately</p>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-1-12">
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <div class="card">
+              <div class="card-title">🔎 Classic Blind Spots</div>
+              <ul class="clean">
+                <li><strong>Apical masses:</strong> Hidden by clavicles &amp; 1st rib (e.g. Pancoast tumour presenting as shoulder pain with normal shoulder films!)</li>
+                <li><strong>Hilar masses:</strong> Blends with pulmonary vessels</li>
+                <li><strong>Hidden behind heart:</strong> Retrocardiac lower lobe lesions</li>
+                <li><strong>Small cavitating lesions:</strong> Subtle thin-walled rings</li>
+              </ul>
+            </div>
+            <div class="callout danger">
+              <strong>ED Pearl:</strong> Shoulder pain + normal shoulder X-ray? Always check the lung apex on CXR!
+            </div>
+          </div>
+
+          <div class="rad-viewer">
+            <img class="rad-img" src="images/p4_nearly_missed_pancoast_cxr.jpg" alt="Frontal chest radiograph showing subtle left apical opacity" />
+            <div class="rad-caption"><strong>Nearly Missed Pancoast Tumour:</strong> Subtle left apical opacity with slightly prominent upper left hilum (arrow) — classic apical blind spot behind clavicle and 1st rib.</div>
+            <div class="rad-source">Source: Issa M, Abadin ZU. <em>Cureus</em> 2021;13(5):e15328 (<span class="cc-tag">CC-BY 4.0</span>) • Also see Singh D, <em>BMJ Case Rep</em> 2012</div>
+          </div>
+        </div>
+
+        <details class="ref-collapsible">
+          <summary>📚 Part 4 References (Vancouver Style)</summary>
+          <ol class="vancouver-list">
+            <li>Singh D, Wijeyekoon B. Pancoast tumour. <em>BMJ Case Rep</em>. 2012;2012:bcr2012006285. <a href="https://doi.org/10.1136/bcr-2012-006285" target="_blank">doi:10.1136/bcr-2012-006285</a></li>
+            <li>López Alcolea J, Fernández Alfonso A, Cano Alonso R, et al. Diagnostic performance of artificial intelligence in chest radiographs referred from the emergency department. <em>Diagnostics (Basel)</em>. 2024;14(22):2592. <a href="https://doi.org/10.3390/diagnostics14222592" target="_blank">doi:10.3390/diagnostics14222592</a></li>
+            <li>MacMahon H, Naidich DP, Goo JM, et al. Guidelines for management of incidental pulmonary nodules detected on CT images: from the Fleischner Society 2017. <em>Radiology</em>. 2017;284(1):228-243. <a href="https://doi.org/10.1148/radiol.2017161659" target="_blank">doi:10.1148/radiol.2017161659</a></li>
+            <li>Issa M, Abadin ZU. A nearly missed Pancoast tumour from isolated persistent leg pain. <em>Cureus</em>. 2021;13(5):e15328. <a href="https://doi.org/10.7759/cureus.15328" target="_blank">doi:10.7759/cureus.15328</a></li>
+          </ol>
+        </details>
+      </div>
+    </section>
+
+    <!-- SLIDE 14: PART 5 - TRACHEA IS TELLING YOU A STORY -->
+    <section class="slide" data-section="5" data-notes="Short, punchy 3-minute pitfall section. Teach the simple rule: Volume loss PULLS toward pathology; Pressure effect PUSHES away from pathology. Remember: 'pull beats push' when both coexist!">
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">Part 5: Missing Tracheal Deviation on CXR <span class="time-tag">Pitfall</span></div>
+          <h2 class="slide-title">The Trachea is Telling You a Story</h2>
+          <p class="slide-subtitle">Always check tracheal position before moving on from a CXR</p>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card accent">
+            <div class="card-title">⬅️ PULLED (Volume Loss)</div>
+            <p style="font-size: 1.0rem; font-weight: 700; color: var(--accent); margin-bottom: 8px;">
+              Trachea moves TOWARD pathology
+            </p>
+            <ul class="clean">
+              <li><strong>Upper lobe collapse</strong> (e.g. obstructing tumour / mucus plug)</li>
+              <li><strong>Pulmonary fibrosis</strong> / scarring</li>
+              <li>Pneumonectomy</li>
+            </ul>
+          </div>
+
+          <div class="card danger">
+            <div class="card-title">➡️ PUSHED (Pressure Effect)</div>
+            <p style="font-size: 1.0rem; font-weight: 700; color: var(--danger); margin-bottom: 8px;">
+              Trachea moves AWAY from pathology
+            </p>
+            <ul class="clean danger">
+              <li><strong>Tension pneumothorax</strong></li>
+              <li><strong>Massive pleural effusion / tension hydrothorax</strong></li>
+              <li><strong>Large mediastinal / lung mass</strong></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout">
+          <strong>Clinical Nuance ("Pull Beats Push"):</strong> If a patient has a large pleural effusion <em>and</em> the trachea is pulled <strong>toward</strong> the white-out, suspect underlying lung collapse from an obstructing bronchial tumour (Khajotia 2012)!
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 17: PART 5 - INTERACTIVE CASES (2 LARGE REAL X-RAYS, CLICK-TO-REVEAL ANSWERS) -->
+    <section class="slide" data-section="5" data-notes="Two large real CC-BY CXRs for Zoom visibility. Ask the room first, then click Reveal Answer. Also click any X-ray to enlarge full-screen.">
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">Part 5: Tracheal Deviation <span class="time-tag">Interactive Cases</span></div>
+          <h2 class="slide-title">Interactive Cases: Read the Trachea &amp; Mediastinum</h2>
+          <p class="slide-subtitle">Click any X-ray to enlarge full-screen for Zoom • Click question to reveal answer</p>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="rad-viewer" style="align-items: stretch;">
+            <img class="rad-img" src="images/p5_lobar_collapse_cxr.jpg" alt="Chest radiograph showing lobar collapse" style="max-height: 360px;" />
+            <div class="rad-source">Source: Saliba T et al., <em>Respir Med Case Rep</em> 2025;102333 (<span class="cc-tag">CC-BY 4.0</span>)</div>
+            <details class="viva-qa" style="margin-top: 4px;">
+              <summary>Q: Describe the hilar/tracheal position and mechanism.</summary>
+              <div class="viva-a">
+                <strong>Volume loss (Pulled):</strong> Left lower lobe collapse reduces left hemithorax volume, pulling the left hilum and mediastinum/trachea <strong>toward</strong> the left ("missing left hilum").
+              </div>
+            </details>
+          </div>
+
+          <div class="rad-viewer" style="align-items: stretch;">
+            <img class="rad-img" src="images/p5_insights_2020_fig7_tension_pneumothorax_shift.jpg" alt="Chest radiograph showing tension pneumothorax with mediastinal shift" style="max-height: 360px;" />
+            <div class="rad-source">Source: Sakai M et al., <em>Insights Imaging</em> 2020;11:35 (<span class="cc-tag">CC-BY 4.0</span>)</div>
+            <details class="viva-qa danger" style="margin-top: 4px;">
+              <summary>Q: Which way is the mediastinum shifted, and what is the action?</summary>
+              <div class="viva-a">
+                <strong>Pressure effect (Pushed):</strong> Left tension pneumothorax pushes the trachea &amp; mediastinum <strong>away</strong> to the right (with partly inverted left hemidiaphragm) → immediate needle/finger decompression &amp; chest tube.
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <details class="ref-collapsible">
+          <summary>📚 Part 5 References (Vancouver Style)</summary>
+          <ol class="vancouver-list">
+            <li>Saliba T, Rotzinger D, Tack D. The missing hilum: chronic lobar collapse. <em>Respir Med Case Rep</em>. 2025;102333. <a href="https://doi.org/10.1016/j.rmcr.2025.102333" target="_blank">doi:10.1016/j.rmcr.2025.102333</a></li>
+            <li>Sakai M, Hiyama T, Kuno H, et al. Thoracic abnormal air collections in patients in the intensive care unit: radiograph findings correlated with CT. <em>Insights Imaging</em>. 2020;11(1):35. <a href="https://doi.org/10.1186/s13244-020-0838-z" target="_blank">doi:10.1186/s13244-020-0838-z</a></li>
+            <li>Issa M, Abadin ZU. A nearly missed Pancoast tumour from isolated persistent leg pain. <em>Cureus</em>. 2021;13(5):e15328. <a href="https://doi.org/10.7759/cureus.15328" target="_blank">doi:10.7759/cureus.15328</a></li>
+            <li>Khajotia R, Somaweera N. Acute breathlessness and chest pain following a harsh bout of coughing. <em>Can Fam Physician</em>. 2012;58(3):276-279. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3303650/" target="_blank">PMC3303650</a></li>
+            <li>Sykes JJ IV, Rosier L, Jaber JF, Austin A. Tension hydrothorax in a patient with a history of pulmonary tuberculosis. <em>Respir Med Case Rep</em>. 2023;43:101868. <a href="https://doi.org/10.1016/j.rmcr.2023.101868" target="_blank">doi:10.1016/j.rmcr.2023.101868</a></li>
+            <li>Khajotia R. Mediastinal shift: a sign of significant clinical and radiological importance in diagnosis of malignant pleural effusion. <em>Malays Fam Physician</em>. 2012;7(1):34-36. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4170449/" target="_blank">PMC4170449</a></li>
+          </ol>
+        </details>
+      </div>
+    </section>
+
+    <!-- SLIDE 16: FINAL SUMMARY -->
+    <section class="slide" data-section="6" data-notes="Wrap up cleanly on time. Reinforce the 5 Things Not to Miss on Thoracic Imaging and note image reuse rules (CC-BY vs link-only).">
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">Final Summary <span class="time-tag">Take-Home Checklist</span></div>
+          <h2 class="slide-title">5 Things Not to Miss on Thoracic Imaging</h2>
+          <p class="slide-subtitle">High-yield ED checklist for every CXR &amp; CT you review on shift</p>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px;">
+          <div class="card danger" style="text-align: center;">
+            <div style="font-size: 1.5rem; font-weight: 900; color: var(--danger); margin-bottom: 6px;">1</div>
+            <div style="font-weight: 700; font-size: 0.92rem; margin-bottom: 5px;">Mediastinal Widening</div>
+            <p style="font-size: 0.8rem; color: var(--text-muted);">Check 4 Ts, hilum-overlay &amp; red flags (SVC, airway).</p>
+          </div>
+          <div class="card warning" style="text-align: center;">
+            <div style="font-size: 1.5rem; font-weight: 900; color: var(--warning); margin-bottom: 6px;">2</div>
+            <div style="font-weight: 700; font-size: 0.92rem; margin-bottom: 5px;">Pneumomediastinum + Vomiting</div>
+            <p style="font-size: 0.8rem; color: var(--text-muted);">Think Boerhaave! Lateral CXR + CT ± esophagography.</p>
+          </div>
+          <div class="card danger" style="text-align: center;">
+            <div style="font-size: 1.5rem; font-weight: 900; color: var(--danger); margin-bottom: 6px;">3</div>
+            <div style="font-weight: 700; font-size: 0.92rem; margin-bottom: 5px;">Massive Haemoptysis</div>
+            <p style="font-size: 0.8rem; color: var(--text-muted);">A-B-C first, "Good lung up", CTA + early BAE.</p>
+          </div>
+          <div class="card accent" style="text-align: center;">
+            <div style="font-size: 1.5rem; font-weight: 900; color: var(--accent); margin-bottom: 6px;">4</div>
+            <div style="font-weight: 700; font-size: 0.92rem; margin-bottom: 5px;">AI-Detected Lung Mass</div>
+            <p style="font-size: 0.8rem; color: var(--text-muted);">Second reader only; check blind spots &amp; admission criteria.</p>
+          </div>
+          <div class="card success" style="text-align: center;">
+            <div style="font-size: 1.5rem; font-weight: 900; color: var(--success); margin-bottom: 6px;">5</div>
+            <div style="font-weight: 700; font-size: 0.92rem; margin-bottom: 5px;">Tracheal Deviation</div>
+            <p style="font-size: 0.8rem; color: var(--text-muted);">Pulled toward volume loss; pushed away by pressure.</p>
+          </div>
+        </div>
+
+        <div class="callout accent">
+          <strong>Image Reuse &amp; Attribution Rules (18 Verified References):</strong>
+          <span class="cc-tag">CC-BY</span> (Cureus, MDPI, Springer Open, BMC, JBSR) = copy figures directly with a credit line.
+          <span class="link-tag">Link-Only</span> (<em>CMAJ</em>, <em>BMJ Case Rep</em>, <em>RadioGraphics</em>, <em>AJR</em>) = link only &amp; annotate with HTML/SVG overlays rather than burning arrows into source files.
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BOTTOM BAR -->
+  <footer class="bottombar">
+    <div class="progress-wrap">
+      <span class="slide-counter" id="slideCounter" style="cursor:pointer;" onclick="toggleGrid()" title="Click to expand all slides">1 / 19</span>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+    <div style="font-size: 0.84rem; color: var(--text-dim);">
+      Keys: ← / → navigate • G expand slides • N notes • F fullscreen • Click X-ray to zoom
+    </div>
+    <div class="nav-btns">
+      <button class="nav-btn" id="prevBtn" onclick="prevSlide()">← Prev</button>
+      <button class="nav-btn primary" id="nextBtn" onclick="nextSlide()">Next →</button>
+    </div>
+  </footer>
+</div>
+
+<!-- IMAGE LIGHTBOX MODAL -->
+<div class="img-lightbox" id="imgLightbox" onclick="this.classList.remove('open')">
+  <img id="lightboxImg" src="" alt="" />
+  <div class="img-lightbox-cap" id="lightboxCap"></div>
+</div>
+
+<!-- SPEAKER NOTES FLOATING BAR -->
+<aside class="notes-bar" id="notesBar">
+  <div style="display:flex; justify-content:space-between; margin-bottom:6px; font-weight:700; color:var(--accent);">
+    <span>Presenter Cue</span>
+    <span style="cursor:pointer;" onclick="toggleNotes()">✕</span>
+  </div>
+  <div id="notesContent"></div>
+</aside>
+
+<!-- SLIDE OVERVIEW MODAL -->
+<div class="modal-backdrop" id="gridModal" onclick="if(event.target===this) toggleGrid()">
+  <div class="modal-panel">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h3 id="gridModalTitle">Slide Overview</h3>
+      <button class="icon-btn" onclick="toggleGrid()">Close (Esc)</button>
+    </div>
+    <div class="overview-grid" id="overviewGrid"></div>
+  </div>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const secPills = Array.from(document.querySelectorAll('.sec-pill'));
+  let current = 0;
+
+  // Inject slide number badge on every slide header (clickable to expand Slide Overview)
+  slides.forEach((s, i) => {
+    const hdr = s.querySelector('.slide-header');
+    if (hdr && !hdr.querySelector('.slide-num-badge')) {
+      const badge = document.createElement('button');
+      badge.className = 'slide-num-badge';
+      badge.type = 'button';
+      badge.title = 'Click to expand all slides (G)';
+      badge.textContent = `Slide ${i + 1} / ${slides.length}`;
+      badge.onclick = toggleGrid;
+      hdr.appendChild(badge);
+    }
+  });
+  document.getElementById('gridModalTitle').textContent = `Slide Overview (${slides.length} Slides)`;
+
+  // Click-to-zoom lightbox on any radiological image
+  document.addEventListener('click', e => {
+    if (e.target && e.target.classList.contains('rad-img')) {
+      const lb = document.getElementById('imgLightbox');
+      document.getElementById('lightboxImg').src = e.target.src;
+      const capEl = e.target.parentElement.querySelector('.rad-caption');
+      document.getElementById('lightboxCap').innerHTML = capEl ? capEl.innerHTML : e.target.alt;
+      lb.classList.add('open');
+    }
+  });
+
+  function updateUI() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    const sec = slides[current].dataset.section;
+    secPills.forEach((p, i) => p.classList.toggle('active', String(i) === sec));
+
+    document.getElementById('slideCounter').textContent = `${current + 1} / ${slides.length}`;
+    document.getElementById('progressFill').style.width = `${((current + 1) / slides.length) * 100}%`;
+    document.getElementById('prevBtn').disabled = current === 0;
+    document.getElementById('nextBtn').disabled = current === slides.length - 1;
+    document.getElementById('notesContent').textContent = slides[current].dataset.notes || 'No presenter notes for this slide.';
+  }
+
+  function goToSlide(idx) {
+    if (idx < 0 || idx >= slides.length) return;
+    current = idx;
+    updateUI();
+  }
+  function nextSlide() { goToSlide(current + 1); }
+  function prevSlide() { goToSlide(current - 1); }
+
+  secPills.forEach(p => {
+    p.addEventListener('click', () => goToSlide(Number(p.dataset.goto)));
+  });
+
+  // Generic Tabbed Real-Image Viewer
+  function showTabImg(prefix, which, btn) {
+    const viewer = btn.closest('.rad-viewer');
+    viewer.querySelectorAll(`[id^="${prefix}-"]`).forEach(el => {
+      el.style.display = (el.id === `${prefix}-${which}`) ? 'block' : 'none';
+    });
+    btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  // Pneumomediastinum Real-Film Viewer Data
+  const pneumoImgData = {
+    cont_cxr: {
+      src: 'images/p2_schmitt_2011_fig1_continuous_diaphragm_cxr.jpg',
+      alt: 'Continuous diaphragm sign on frontal CXR',
+      cap: '<strong>Continuous Diaphragm Sign (CXR):</strong> Air beneath the inferior cardiac border outlines the central diaphragm continuously across the midline.',
+      srcText: 'Source: Schmitt ER, Burg MD. <em>West J Emerg Med</em> 2011;12:526–527 (<span class="cc-tag">CC-BY-NC 4.0</span>)'
+    },
+    cont_ct: {
+      src: 'images/p2_schmitt_2011_fig2_continuous_diaphragm_ct.jpg',
+      alt: 'Coronal CT continuous diaphragm sign',
+      cap: '<strong>Coronal CT Correlation:</strong> Air interposes directly between the inferior heart border and the diaphragm.',
+      srcText: 'Source: Schmitt ER, Burg MD. <em>West J Emerg Med</em> 2011;12:526–527 (<span class="cc-tag">CC-BY-NC 4.0</span>)'
+    },
+    tubular: {
+      src: 'images/p2_insights_2020_fig13_tubular_artery_double_bronchial.jpg',
+      alt: 'Tubular artery and double bronchial wall signs',
+      cap: '<strong>Tubular Artery &amp; Double Bronchial Wall Signs:</strong> Supine CXR + CT showing air outlining supra-aortic arteries (arrows) and both walls of the main bronchus (arrowheads).',
+      srcText: 'Source: Sakai M et al., <em>Insights Imaging</em> 2020;11:35 (<span class="cc-tag">CC-BY 4.0</span>)'
+    },
+    ring: {
+      src: 'images/p2_insights_2020_fig14_ring_around_artery.jpg',
+      alt: 'Ring-around-the-artery sign on lateral CXR and sagittal CT',
+      cap: '<strong>Ring-Around-the-Artery Sign:</strong> Erect lateral CXR &amp; sagittal CT showing a lucent ring of mediastinal air around the extrapericardial right pulmonary artery.',
+      srcText: 'Source: Sakai M et al., <em>Insights Imaging</em> 2020;11:35 (<span class="cc-tag">CC-BY 4.0</span>)'
+    },
+    naclerio: {
+      src: 'images/p2_insights_2020_fig16_naclerio_v_pneumomediastinum.jpg',
+      alt: 'Naclerio V sign and pneumomediastinum',
+      cap: '<strong>Naclerio\'s V Sign:</strong> Air along the left descending aorta and medial left hemidiaphragm on supine CXR with CT correlation.',
+      srcText: 'Source: Sakai M et al., <em>Insights Imaging</em> 2020;11:35 (<span class="cc-tag">CC-BY 4.0</span>)'
+    },
+    ipl: {
+      src: 'images/p2_insights_2020_fig18_ipl_air.jpg',
+      alt: 'Air in the inferior pulmonary ligament',
+      cap: '<strong>Inferior Pulmonary Ligament (IPL) Air:</strong> Oval paramediastinal lucency on supine CXR with axial CT confirmation.',
+      srcText: 'Source: Sakai M et al., <em>Insights Imaging</em> 2020;11:35 (<span class="cc-tag">CC-BY 4.0</span>)'
+    },
+    mimic: {
+      src: 'images/p2_insights_2020_fig15_pneumomediastinum_pneumopericardium.jpg',
+      alt: 'Pneumomediastinum vs pneumopericardium',
+      cap: '<strong>Pneumopericardium vs Pneumomediastinum:</strong> Broad halo confined to the pericardial sac vs linear mediastinal streaks extending to the neck.',
+      srcText: 'Source: Sakai M et al., <em>Insights Imaging</em> 2020;11:35 (<span class="cc-tag">CC-BY 4.0</span>)'
+    }
+  };
+
+  function showPneumoImg(key, btn) {
+    const item = pneumoImgData[key];
+    if (!item) return;
+    const img = document.getElementById('pneumoRealImg');
+    img.src = item.src;
+    img.alt = item.alt;
+    document.getElementById('pneumoImgCap').innerHTML = item.cap;
+    document.getElementById('pneumoImgSrc').innerHTML = item.srcText;
+    const tabs = document.getElementById('pneumoImgTabs');
+    tabs.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    if (btn) {
+      btn.classList.add('active');
+    } else {
+      const targetBtn = Array.from(tabs.querySelectorAll('.tab-btn')).find(b => b.getAttribute('onclick').includes(`'${key}'`));
+      if (targetBtn) targetBtn.classList.add('active');
+    }
+  }
+
+  // Pneumomediastinum 6-Group Toggle
+  const pneumoGroupsData = {
+    all: {
+      title: '🔍 All Plain-Film Sign Groups',
+      items: [
+        '<strong>A. Vessels/Airways:</strong> Tubular artery, Ring-around-artery/aorta, Double bronchial wall, Brachiocephalic V sign, Macklin streaks',
+        '<strong>B. Diaphragm:</strong> Continuous diaphragm, Continuous L hemidiaphragm, Naclerio\'s V, Extrapleural air, Inferior pulmonary ligament (IPL) air',
+        '<strong>C. Heart:</strong> Pneumoprecardium, Retrosternal lucency (lateral), Earth-heart sign (tension!)',
+        '<strong>D. Outside:</strong> Thymic / spinnaker-sail (paeds), Subcutaneous emphysema, Infra-azygos / retrocardiac gas',
+        '<strong>E. Mimics:</strong> Medial pneumothorax, Pneumopericardium, Mach band effect, Anterior junction line / IABP helium'
+      ],
+      svgGroup: 'all'
+    },
+    vessels: {
+      title: 'A. Air Outlining Vessels & Airways',
+      items: [
+        '<strong>Tubular artery sign:</strong> Air alongside brachiocephalic/carotid/subclavian arteries',
+        '<strong>Ring-around-the-artery:</strong> Extrapericardial RPA on lateral (variant: ring-around-the-aorta)',
+        '<strong>Double bronchial wall sign:</strong> Both anterior &amp; posterior main bronchus walls visible',
+        '<strong>V sign at brachiocephalic confluence:</strong> V-shaped air over superior margins of both veins',
+        '<strong>Vertical Macklin streaks:</strong> Linear lucencies around aorta &amp; pulmonary artery'
+      ],
+      svgGroup: 'vessels'
+    },
+    diaphragm: {
+      title: 'B. Air at the Diaphragm / Lower Mediastinum',
+      items: [
+        '<strong>Continuous diaphragm sign:</strong> Air under heart connects both hemidiaphragms (also supine trauma)',
+        '<strong>Continuous left hemidiaphragm sign:</strong> Lateral corollary',
+        '<strong>Naclerio\'s V sign:</strong> Air along left descending aorta + medial left hemidiaphragm (not Boerhaave-specific)',
+        '<strong>Extrapleural air sign:</strong> Lucency between parietal pleura &amp; diaphragm',
+        '<strong>Air in Inferior Pulmonary Ligament (IPL):</strong> Oval/retrocardiac lucency (distal oesophagus or PIE)'
+      ],
+      svgGroup: 'diaphragm'
+    },
+    heart: {
+      title: 'C. Air in Front of / Around the Heart',
+      items: [
+        '<strong>Pneumoprecardium:</strong> Retrosternal air anterior to the heart — needs a lateral film and may be the only sign',
+        '<strong>Increased retrosternal lucency (lateral):</strong> Raises detection rate',
+        '<strong>Earth-heart sign:</strong> Transverse cardiac diameter increases, vertical decreases (oblate silhouette) = <strong>tension pneumomediastinum</strong> with cardiac compression'
+      ],
+      svgGroup: 'heart'
+    },
+    outside: {
+      title: 'D. Air Outside the Mediastinum',
+      items: [
+        '<strong>Thymic sail / spinnaker-sail sign:</strong> Thymic lobes elevated &amp; outlined (neonates/children)',
+        '<strong>Subcutaneous emphysema:</strong> Neck, supraclavicular, chest wall — common, least specific',
+        '<strong>Infra-azygos / retrocardiac gas:</strong> Localised collections where small pneumomediastinum hides'
+      ],
+      svgGroup: 'outside'
+    },
+    mimics: {
+      title: 'E. Mimics You Must Exclude on the Film',
+      items: [
+        '<strong>Medial pneumothorax:</strong> Air shifts with patient position; pneumomediastinum streaks do not',
+        '<strong>Pneumopericardium:</strong> Single broad halo confined to pericardial sac; does not extend to neck',
+        '<strong>Mach band effect:</strong> Lucency beside convex border — lacks opaque pleural line',
+        '<strong>Normal anterior junction line / major fissure</strong> &amp; <strong>IABP helium</strong>'
+      ],
+      svgGroup: 'all'
+    }
+  };
+
+  function selectPneumoGroup(key, btn) {
+    const data = pneumoGroupsData[key];
+    document.getElementById('pneumoDetailTitle').innerHTML = data.title;
+    document.getElementById('pneumoDetailList').innerHTML = data.items.map(i => `<li>${i}</li>`).join('');
+    const groupImgMap = {
+      all: 'cont_cxr',
+      vessels: 'tubular',
+      diaphragm: 'naclerio',
+      heart: 'ring',
+      outside: 'ipl',
+      mimics: 'mimic'
+    };
+    showPneumoImg(groupImgMap[key] || 'cont_cxr', null);
+    btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  // Blind Spot Highlight
+  function highlightBlind(which, btn) {
+    ['apical', 'hilar', 'retro', 'cav'].forEach(g => {
+      const el = document.getElementById(`bl-${g}`);
+      el.style.opacity = (which === 'all' || which === g) ? '1' : '0.12';
+    });
+    btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  // Reveal Boxes
+  function toggleReveal(id) {
+    document.getElementById(id).classList.toggle('open');
+  }
+
+  // Admission Checklist
+  function updateAdmitDecision() {
+    const boxes = Array.from(document.querySelectorAll('#admitChecklist input[type="checkbox"]'));
+    boxes.forEach(cb => cb.parentElement.classList.toggle('checked', cb.checked));
+    const anyChecked = boxes.some(cb => cb.checked);
+    const card = document.getElementById('admitResultCard');
+    const title = document.getElementById('admitResultTitle');
+    const text = document.getElementById('admitResultText');
+
+    if (anyChecked) {
+      card.className = 'card danger';
+      title.textContent = '🚨 Red Flag Present → Admit & Stabilize';
+      text.textContent = 'Patient requires inpatient admission, urgent stabilization (O₂ / antibiotics / drainage / thoracic or oncology input), and expedited inpatient CT.';
+    } else {
+      card.className = 'card success';
+      title.textContent = '✅ If NO Red Flags → Outpatient Pathway Possible';
+      text.textContent = 'Stable, asymptomatic or mild chronic symptoms? Arrange outpatient CT thorax + fast-track Respiratory / Lung Cancer clinic, clear safety-netting, and document follow-up.';
+    }
+  }
+
+  // Notes, Grid, Theme, Fullscreen
+  function toggleNotes() {
+    document.getElementById('notesBar').classList.toggle('open');
+  }
+  document.getElementById('notesBtn').addEventListener('click', toggleNotes);
+
+  function toggleGrid() {
+    const modal = document.getElementById('gridModal');
+    const grid = document.getElementById('overviewGrid');
+    if (!modal.classList.contains('open')) {
+      grid.innerHTML = slides.map((s, i) => {
+        const title = s.querySelector('h1, h2')?.textContent || `Slide ${i + 1}`;
+        const kicker = s.querySelector('.slide-kicker')?.textContent || 'Intro';
+        return `<div class="overview-card ${i === current ? 'current' : ''}" onclick="goToSlide(${i}); toggleGrid();">
+          <div style="font-size:0.72rem; color:var(--accent); font-weight:700;">Slide ${i + 1} • ${kicker}</div>
+          <div style="font-weight:700; font-size:0.88rem; margin-top:4px;">${title}</div>
+        </div>`;
+      }).join('');
+    }
+    modal.classList.toggle('open');
+  }
+  document.getElementById('gridBtn').addEventListener('click', toggleGrid);
+
+  document.getElementById('themeBtn').addEventListener('click', () => {
+    document.body.classList.toggle('dark-mode');
+  });
+
+  document.getElementById('fsBtn').addEventListener('click', () => {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+    else document.exitFullscreen();
+  });
+
+  // Keyboard Navigation
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === ' ') {
+      if (document.activeElement.tagName !== 'BUTTON' && document.activeElement.tagName !== 'SUMMARY') { e.preventDefault(); nextSlide(); }
+    } else if (e.key === 'ArrowLeft') {
+      prevSlide();
+    } else if (e.key.toLowerCase() === 'g') {
+      toggleGrid();
+    } else if (e.key.toLowerCase() === 'n') {
+      toggleNotes();
+    } else if (e.key.toLowerCase() === 'f') {
+      document.getElementById('fsBtn').click();
+    } else if (e.key === 'Escape') {
+      document.getElementById('gridModal').classList.remove('open');
+      document.getElementById('imgLightbox').classList.remove('open');
+    }
+  });
+
+  updateUI();
+</script>
+</body>
+</html>
